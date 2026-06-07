@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2>Admin - Add Test</h2>
+
+<form action="/add" method="POST">
+    <input class="form-control mb-2" name="title" placeholder="Test Title" required>
+    <input class="form-control mb-2" name="link" placeholder="Test Link" required>
+    <button class="btn btn-primary">Add</button>
+</form>
+
+<hr>
+
+<h4>Existing Tests</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Link</th>
+        <th>Action</th>
+    </tr>
+
+    {% for t in tests %}
+    <tr>
+        <td>{{ t.title }}</td>
+        <td><a href="{{ t.link }}" target="_blank">Open</a></td>
+        <td>
+            <a class="btn btn-danger btn-sm" href="/delete/{{ t.id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
